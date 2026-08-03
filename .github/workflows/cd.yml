@@ -1,0 +1,16 @@
+name: retailpos-api-gateway CD
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["retailpos-api-gateway CI"]
+    types: [completed]
+
+jobs:
+  call-shared-cd:
+    uses: your-org/retailpos-devops/.github/workflows/reusable-cd.yml@main
+    with:
+      chart-path: ../retailpos-helm-charts
+      release-name: retailpos-api-gateway
+      namespace: retailpos
+      values-file: retailpos-api-gateway/values.yaml

@@ -1,0 +1,13 @@
+name: retailpos-api-gateway CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  call-shared-ci:
+    uses: your-org/retailpos-devops/.github/workflows/reusable-java-ci.yml@main
+    with:
+      module: retailpos-api-gateway
+      image-name: retailpos-api-gateway
